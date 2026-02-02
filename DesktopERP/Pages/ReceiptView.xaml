@@ -1,0 +1,38 @@
+﻿<Page x:Class="DesktopERP.Pages.ReceiptView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="20">
+        <StackPanel Width="300">
+
+            <TextBlock Text="Receipt Entry"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Margin="0,0,0,10"/>
+
+            <!-- Party -->
+            <ComboBox ItemsSource="{Binding Parties}"
+                      SelectedItem="{Binding SelectedParty}"
+                      DisplayMemberPath="PartyName"
+                      Tag="Select Party"
+                      Margin="0,0,0,5"/>
+
+            <!-- Cash / Bank -->
+            <ComboBox ItemsSource="{Binding CashBankLedgers}"
+                      SelectedItem="{Binding SelectedLedger}"
+                      DisplayMemberPath="LedgerName"
+                      Tag="Cash / Bank"
+                      Margin="0,0,0,5"/>
+
+            <!-- Amount -->
+            <TextBox Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged}"
+                     Tag="Amount"
+                     Margin="0,0,0,10"/>
+
+            <!-- Save -->
+            <Button Content="Save Receipt"
+                    Height="35"
+                    Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

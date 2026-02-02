@@ -1,0 +1,70 @@
+﻿<Page x:Class="DesktopERP.Pages.SalesView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ITEM SELECTION -->
+        <StackPanel Orientation="Horizontal">
+            <ComboBox Width="200"
+                      ItemsSource="{Binding Items}"
+                      DisplayMemberPath="ItemName"
+                      SelectedItem="{Binding SelectedItem}" />
+            
+            <TextBox Width="80"
+         Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}" />
+            
+
+            <Button Content="Add"
+                    Click="Add_Click"/>
+        </StackPanel>
+
+        <!-- INVOICE GRID -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding InvoiceItems}"
+                  AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Qty" Binding="{Binding Qty}"/>
+                <DataGridTextColumn Header="Rate" Binding="{Binding Rate}"/>
+                <DataGridTextColumn Header="GST" Binding="{Binding GstAmount}"/>
+                <DataGridTextColumn Header="Total" Binding="{Binding LineTotal}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- TOTAL -->
+        <!-- TOTAL -->
+        <StackPanel Grid.Row="2"
+            Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            Margin="0,10,0,0">
+
+            <TextBlock Text="Grand Total:"
+               FontSize="16"
+               VerticalAlignment="Center"
+               Margin="0,0,10,0"/>
+
+            <TextBlock Text="{Binding GrandTotal}"
+               FontSize="16"
+               FontWeight="Bold"
+               VerticalAlignment="Center"
+               Margin="0,0,20,0"/>
+
+            <Button Content="Save Invoice"
+            Width="120"
+            Margin="0,0,10,0"
+            Click="Save_Click"/>
+
+            <!-- 🔴 CANCEL BILL -->
+            <Button Content="Cancel Bill"
+            Width="120"
+            Background="Red"
+            Foreground="White"
+            Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,44 @@
+﻿<Window x:Class="DesktopERP.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Desktop ERP" Height="600" Width="1000">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- HEADER -->
+        <Border Grid.Row="0" Grid.ColumnSpan="2" Background="#2C3E50">
+            <TextBlock Text="Desktop ERP System"
+                       Foreground="White"
+                       VerticalAlignment="Center"
+                       FontSize="18"
+                       Margin="15"/>
+        </Border>
+
+        <!-- LEFT MENU -->
+        <StackPanel Grid.Row="1" Grid.Column="0" Background="#34495E">
+            <Button Content="Dashboard" Click="Dashboard_Click"/>
+            <Button Content="Company" Click="Company_Click"/>
+            <Button Content="Branch" Click="Branch_Click"/>
+            <Button Content="Party Master" Click="Party_Click"/>
+            <Button Content="Item Master" Click="Item_Click"/>
+            <Button Content="Sales Billing" Click="Sales_Click"/>
+            <Button Content="Receipt" Click="Receipt_Click"/>
+            <Button Content="Reports" Click="Report_Click"/>
+        </StackPanel>
+
+        <!-- MAIN CONTENT -->
+        <Frame x:Name="MainFrame"
+               Grid.Row="1"
+               Grid.Column="1"
+               NavigationUIVisibility="Hidden"/>
+    </Grid>
+</Window>
